@@ -13,15 +13,11 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/BunDraw"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
-cp Resources/Logo.png "$APP/Contents/Resources/Logo.png"
 
-# App icon: build a fresh .icns from the iconset, or fall back to the pre-built one.
-if iconutil -c icns Resources/AppIcon.iconset -o "$APP/Contents/Resources/AppIcon.icns" 2>/dev/null; then
-    echo "Icon created from the iconset."
-else
-    cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
-    echo "Icon copied."
-fi
+# App icon: the app draws its own logo in code and writes the iconset, then iconutil makes the .icns.
+ICONSET="$(mktemp -d)/AppIcon.iconset"
+"$APP/Contents/MacOS/BunDraw" --make-iconset "$ICONSET"
+iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns" || echo "(icon step skipped)"
 
 # Ad-hoc sign so it launches on Apple Silicon
 codesign --force --deep --sign - "$APP"

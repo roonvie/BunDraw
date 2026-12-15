@@ -3,12 +3,15 @@
 A frame-by-frame animation app for Apple Silicon Macs, in a warm bun-brown theme.
 Native Swift (SwiftUI + AppKit + Core Graphics). No dependencies.
 
+![build](https://github.com/Roonvie/BunDraw/actions/workflows/build.yml/badge.svg) ![license](https://img.shields.io/badge/license-MIT-brown)
+
 ## Build and run
 
 You need a Mac with the Xcode Command Line Tools (`xcode-select --install`) or Xcode.
 
 ```bash
-cd ~/Downloads/BunDraw
+git clone https://github.com/Roonvie/BunDraw.git
+cd BunDraw
 chmod +x build_app.sh
 ./build_app.sh
 open "Bun Draw.app"
@@ -29,6 +32,8 @@ If macOS says the app is from an unidentified developer, right-click it and choo
 - Playback with FPS (1-60) and loop
 - Undo / redo, zoom and pan, autosave, `.bundraw` project files
 - Export to MP4, animated GIF, or a PNG sequence
+- Layers: click to select, right-click to rename, duplicate, clear or delete. Collapse the brush list to save space
+- The logo is drawn in code (about 19 KB of compressed vector data), so there are no image assets; the build script generates the app icon from it
 - White paper by default (change it in the Layers panel)
 - **Appearance** (Home screen > Settings): Default (bread theme), Light, Dark, or System (follows your Mac's Light/Dark setting). Your choice is remembered
 
@@ -44,7 +49,8 @@ If macOS says the app is from an unidentified developer, right-click it and choo
 | I / O | Lower / raise opacity |
 | Space + drag | Pan the canvas |
 | Space (tap) | Play / pause |
-| ⌘ + / ⌘ - | Zoom in / out (also pinch, or ⌘-scroll) |
+| Scroll wheel / pinch | Zoom in or out at the cursor (Shift + scroll pans) |
+| ⌘ + / ⌘ - | Zoom in / out |
 | 1 / 2 | Zoom to 100% / fit to screen |
 | ← / → | Previous / next frame (`,` and `.` also work) |
 | Insert (or ⌘⇧N) | New layer |
@@ -60,6 +66,31 @@ If macOS says the app is from an unidentified developer, right-click it and choo
 | ⌘⏎ | New frame |
 
 Not included from Krita: mirror mode (M) and selections.
+
+## Project layout
+
+```
+Sources/BunDraw/
+  BunDrawApp.swift   app entry, menus
+  AppState.swift     project state, undo, files, export hooks
+  Models.swift       stroke / layer / frame / project types
+  Brushes.swift      the brush catalogue
+  Renderer.swift     brush engine (stamps dabs along strokes)
+  CanvasView.swift   drawing surface, zoom, shortcuts
+  Views.swift        SwiftUI screens and panels
+  Theme.swift        Bread / Light / Dark palettes
+  LogoAssets.swift   vector logo and icon generator
+  Exporter.swift     MP4 / GIF / PNG export
+```
+
+## Contributing
+
+Issues and pull requests are welcome. Keep it dependency-free, and avoid `@State` / macro-based property wrappers
+(they break builds that only have the Command Line Tools); use `@StateObject` with a small `ObservableObject` instead.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 ## Pressure notes
 
