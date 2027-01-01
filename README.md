@@ -4,79 +4,57 @@
 
 # BunDraw
 
-**Frame-by-frame animation for Mac and Windows. Free and open source.**
+**Frame-by-frame animation for Mac, Windows and Android. Free and open source.**
 
-### [⬇ Download for Mac or Windows](https://github.com/Roonvie/BunDraw/releases/latest)
+### [⬇ Download the latest version](https://github.com/Roonvie/BunDraw/releases/latest)
 
 <img src="assets/editor.png" alt="BunDraw editor with brushes, canvas, layers and timeline" width="100%">
 
 </div>
 
-## What you can do
+## Features
 
 - **Draw** with 22 brushes, 3 erasers, shapes, fill, text and pictures.
-- **Animate** on a frame timeline with onion skin, layers and a soundtrack.
-- **Stay precise** with selection, mirror drawing, grid, guides and a golden spiral.
-- **Trace video** by importing a clip as frames.
-- **Export** video (MP4 on Mac, WebM on Windows) or PNG frames.
-- **Make it yours** with Default, Light, Dark or System themes and custom shortcuts.
-
-Projects are saved as `.bundraw` files that open on both Mac and Windows.
+- **Animate** with onion skin, layers and a soundtrack you can scrub through.
+- **Stay precise** with selection, mirror drawing, flip view, grid, guides and a golden spiral.
+- **Export** video, GIF or PNG frames, with size presets and transparent PNGs.
+- **Learn** from the sample animation included on first launch.
+- **Make it yours** with four themes, resizable panels on desktop and custom shortcuts.
 
 <div align="center">
-<img src="assets/home.png" alt="BunDraw home screen with your projects" width="90%">
+<img src="assets/home.png" alt="BunDraw home screen" width="90%">
 <br><br>
-<img src="assets/new-drawing.png" alt="New drawing window with canvas size presets" width="420">
+<img src="assets/new-drawing.png" alt="Canvas size presets" width="420">
 </div>
 
 ## Install
 
-**Mac** (Apple Silicon, macOS 13 or later): download the Mac file from the latest release. If macOS blocks it, right-click the app and choose **Open**.
+| Device | What to download | Notes |
+| --- | --- | --- |
+| Mac | The Mac file | Apple Silicon, macOS 13 or later. If blocked, right-click the app and choose **Open**. |
+| Windows | The `.exe` | Runs without installing. Windows may warn about an unknown publisher. |
+| Android | The `.apk` | Android 10 or later. Allow installs from your browser or file manager. |
 
-**Windows:** download the Windows file from the latest release. The app is unsigned, so Windows may show a warning.
+Projects are saved as `.bundraw` files, shared by all three versions. Video exports are MP4 or MOV on Mac and WebM on Windows and Android.
 
 <details>
 <summary><b>Build it yourself</b></summary>
 
-Mac (needs the Xcode Command Line Tools):
+The Mac app is at the top level of this repo:
 
 ```bash
-git clone https://github.com/Roonvie/BunDraw.git
-cd BunDraw
 ./build_app.sh
 ```
 
-Windows (needs Node.js 22 or later):
+Windows and Android share the code in `BunDraw-windroid`. To run the desktop version (needs Node.js 22 or later):
 
 ```bash
-cd BunDraw-Windows
+cd BunDraw-windroid
 npm install
 npm start
 ```
 
 </details>
-
-<details>
-<summary><b>Keyboard shortcuts</b></summary>
-
-On Windows, use Ctrl in place of ⌘.
-
-| Key | Action |
-| --- | --- |
-| B / E / P | Brush / eraser / color picker |
-| X / D | Swap / reset colors |
-| `[` / `]` | Smaller / bigger brush |
-| Space | Play / pause (hold and drag to pan) |
-| ← / → | Previous / next frame |
-| N | Onion skin |
-| ⌘Z / ⇧⌘Z | Undo / redo |
-| ⌘S | Save |
-
-</details>
-
-## Contributing
-
-Issues and pull requests are welcome.
 
 ## License
 
